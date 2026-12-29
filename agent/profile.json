@@ -1,0 +1,254 @@
+{
+  "schema": "intellimake.agent-profile/1.0",
+  "identity": {
+    "agent_id": "agent-xr-glasses-01",
+    "machine_id": "ig-xr-01",
+    "name": "IntelliGuide XR Smart Glasses",
+    "type": "Human-interface wearable (in-lens display glasses + EMG wristband)",
+    "manufacturer": "Meta (with EssilorLuxottica / Ray-Ban)",
+    "model": "Meta Ray-Ban Display + Meta Neural Band",
+    "software": {
+      "app": "IntelliGuide Trainer (Meta Ray-Ban Display Web App)",
+      "version": "2.2"
+    },
+    "location": {
+      "site": "IntelliMake Phase 1 Factory (IE 6000 lab)",
+      "home": "Glasses station: charging case on the desk beside the line",
+      "mobile": true,
+      "note": "Worn by the operator, so the agent can serve any station S1–S7. When the wearer scans a station's QR code, the agent publishes that station as its location."
+    },
+    "role": "Human layer of the Phase 1 line. Delivers step-by-step training to newcomers (Case 1) and task assignments to experienced operators (Case 2), and reports the operator's progress back to MIX. It never moves material or controls a machine.",
+    "interfaces": [
+      {
+        "name": "MIX",
+        "kind": "MQTT 3.1.1/5 over secure WebSocket",
+        "direction": "both",
+        "use": "check-in, identity, capabilities, status, tasks, approvals, events, knowledge"
+      },
+      {
+        "name": "Glasses display",
+        "kind": "Meta Ray-Ban Display Web App (HTML/CSS/JS over HTTPS, 600 × 600)",
+        "direction": "agent → operator",
+        "use": "instructions, hazards, task offers"
+      },
+      {
+        "name": "Meta Neural Band",
+        "kind": "sEMG gestures (swipe, pinch, back)",
+        "direction": "operator → agent",
+        "use": "select, confirm, back"
+      },
+      {
+        "name": "Glasses touchpad",
+        "kind": "touch",
+        "direction": "operator → agent",
+        "use": "backup input"
+      },
+      {
+        "name": "Local API",
+        "kind": "JavaScript window.IntelliGuide + 'intelliguide:event' DOM events",
+        "direction": "both",
+        "use": "testing and integration"
+      },
+      {
+        "name": "Station QR codes",
+        "kind": "Printed QR link per station, read by the glasses camera (getUserMedia; needs Meta's camera update for Web Apps) or a phone camera",
+        "direction": "station → agent",
+        "use": "open the station's training; report the wearer's location to MIX"
+      }
+    ],
+    "authorized": {
+      "systems": [
+        "mix",
+        "operations_agent",
+        "task_board"
+      ],
+      "approvers": [
+        "supervisor"
+      ],
+      "operators": [
+        "wearer (newcomer or expert, named in the task)"
+      ],
+      "note": "Only messages on the approved MIX topics are acted on. Only a supervisor decision on the approvals topic counts as approval."
+    }
+  },
+  "capabilities": [
+    {
+      "id": "train_operator",
+      "summary": "Guide a newcomer through an approved station procedure, one step at a time, with hazard acknowledgement.",
+      "use_case": "Case 1 · newcomer training",
+      "parameters": {
+        "procedure_id": {
+          "required": true,
+          "type": "string",
+          "allowed": [
+            "g0-preuse",
+            "s1-xarm850",
+            "s2-conveyor",
+            "s3-laser-conveyor",
+            "s4-xarm6",
+            "s5-laser",
+            "s6-prusa"
+          ]
+        },
+        "trainee": {
+          "required": false,
+          "type": "string",
+          "note": "Name or ID of the person wearing the glasses"
+        }
+      },
+      "inputs_and_materials": [
+        "Charged glasses and Neural Band",
+        "Paired phone with internet",
+        "Approved procedure file",
+        "Trainee wearing lab eye protection"
+      ],
+      "outputs": [
+        "Run record: steps confirmed, active time, backs, help requests, pauses",
+        "JOB_COMPLETE or interruption event"
+      ],
+      "operating_limits": {
+        "max_steps": 30,
+        "step_text_max_chars": 160,
+        "hazard_text_max_chars": 120,
+        "max_estimated_minutes": 30,
+        "min_battery_percent": 20
+      },
+      "required_programs": [
+        "procedures/<procedure_id>.json (validated on load)"
+      ],
+      "estimated_cycle_time": {
+        "g0-preuse": "mean 37 s on device (5 runs, M3)",
+        "station procedures": "estMinutes in each procedure file"
+      },
+      "approval": {
+        "automatic": "Desk procedures (g0-preuse)",
+        "supervisor": "Any procedure at a machine station (S1–S6): these are training drafts and need a supervisor present",
+        "operator": "The wearer always starts the task on the glasses (pinch Start) and can decline"
+      }
+    },
+    {
+      "id": "assign_operator_task",
+      "summary": "Show an experienced operator a task at a station, with an optional hazard warning, and report when they confirm it is done.",
+      "use_case": "Case 2 · expert tasking",
+      "parameters": {
+        "station": {
+          "required": true,
+          "type": "string",
+          "allowed": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "Desk"
+          ]
+        },
+        "instruction": {
+          "required": true,
+          "type": "string",
+          "max_chars": 160
+        },
+        "hazard": {
+          "required": false,
+          "type": "string",
+          "max_chars": 120
+        },
+        "operator": {
+          "required": false,
+          "type": "string"
+        }
+      },
+      "inputs_and_materials": [
+        "Charged glasses and Neural Band",
+        "Paired phone with internet",
+        "Instruction written by a person or an approved agent"
+      ],
+      "outputs": [
+        "Operator acknowledgement",
+        "Done confirmation with time taken",
+        "Interruption or help events"
+      ],
+      "operating_limits": {
+        "step_text_max_chars": 160,
+        "hazard_text_max_chars": 120,
+        "min_battery_percent": 20
+      },
+      "required_programs": [
+        "Built-in 2-step task template (go to station → do the task), validated like any procedure"
+      ],
+      "estimated_cycle_time": "Depends on the task; reported per run",
+      "approval": {
+        "automatic": "Stations without machines (S7 shipping, Desk)",
+        "supervisor": "Machine stations (S1–S6)",
+        "operator": "The wearer always accepts the task on the glasses and can decline"
+      }
+    },
+    {
+      "id": "provide_knowledge",
+      "summary": "Return the Knowledge Objects the agent holds (profile, SOP, programs, checklist, message definitions, tests, faults, lessons).",
+      "parameters": {
+        "topic": {
+          "required": false,
+          "type": "string",
+          "note": "Keyword or ko_id; empty returns the index"
+        }
+      },
+      "approval": {
+        "automatic": "Always"
+      }
+    }
+  ],
+  "not_capable_of": [
+    "Moving, loading or inspecting material",
+    "Starting, stopping or changing any machine (it is not connected to any machine controller)",
+    "Acting as an emergency stop or safety device",
+    "Taking photos or video through a Web App (the camera is only available to phone apps built with Meta's Device Access Toolkit)"
+  ],
+  "unavailable_when": [
+    "Not checked in to MIX, or MIX authorization expired or revoked",
+    "The glasses app is closed or offline (MIX sees OFFLINE through the last-will message)",
+    "Another task or a local training is in progress",
+    "Waiting for a supervisor approval on another task",
+    "Glasses battery below 20 %",
+    "A procedure file failed validation (FAULTED)"
+  ],
+  "safety": {
+    "automatic": [
+      "Check in, publish identity, capabilities, status and heartbeats",
+      "Evaluate tasks and reply with a reason",
+      "Accept desk-only tasks that pass every check",
+      "Load approved procedure files and validate them",
+      "Publish progress, completion and interruption events",
+      "Pause an active task when the MIX link is lost or authorization ends",
+      "Answer knowledge requests and record run results"
+    ],
+    "requires_human_approval": [
+      "Any task at a machine station (supervisor, on the Task Board)",
+      "Starting any MIX task on the glasses (wearer pinches Start; can Decline)",
+      "Resuming after any pause, including after a MIX outage (wearer)",
+      "Stopping a training early (wearer confirms)",
+      "Adding or changing procedure files (instructor approval, outside the agent)"
+    ],
+    "prohibited": [
+      "Commanding, starting or stopping any machine",
+      "Acting as or replacing an emergency stop, guard or interlock",
+      "Accepting emergency or safety-stop tasks",
+      "Showing steps that are not in an approved procedure file or in the task text (no AI-generated instructions)",
+      "Skipping a hazard acknowledgement",
+      "Resuming a paused task automatically",
+      "Hiding faults, missing information or failed checks",
+      "Taking MIX tasks without a valid MIX authorization"
+    ],
+    "forced_safe_state": [
+      "MIX connection lost → pause the active task, show a warning, report on reconnect",
+      "Authorization expired or revoked → pause, report UNAVAILABLE, disconnect, re-check-in needed",
+      "Invalid procedure file → FAULTED, nothing shown",
+      "Wearer asks for help → PAUSED (help)",
+      "Battery below 20 % → no new tasks",
+      "App closed → MIX receives OFFLINE (last will)"
+    ],
+    "safe_state_definition": "No task active on the glasses: training list shown (or task paused with a hazard re-shown on resume), nothing waiting for the wearer, status published to MIX."
+  }
+}
