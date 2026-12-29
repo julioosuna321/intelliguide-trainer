@@ -1,0 +1,53 @@
+{
+  "procedures": [
+    {
+      "id": "g0-preuse",
+      "title": "Smart-glasses pre-use check",
+      "short": "Glasses pre-use check",
+      "station": "Desk · before any session",
+      "approved": false
+    },
+    {
+      "id": "s1-xarm850",
+      "title": "xArm 850 supervised cycle",
+      "short": "xArm 850",
+      "station": "S1 · UFACTORY xArm 850",
+      "approved": false
+    },
+    {
+      "id": "s2-conveyor",
+      "title": "Incoming conveyor start-up",
+      "short": "Incoming conveyor",
+      "station": "S2 · Vention Dorner 2200",
+      "approved": false
+    },
+    {
+      "id": "s3-laser-conveyor",
+      "title": "Laser conveyor setup",
+      "short": "Laser conveyor",
+      "station": "S3 · xTool Auto Streamline",
+      "approved": false
+    },
+    {
+      "id": "s4-xarm6",
+      "title": "xArm 6 supervised cycle",
+      "short": "xArm 6",
+      "station": "S4 · UFACTORY xArm 6",
+      "approved": false
+    },
+    {
+      "id": "s5-laser",
+      "title": "F1 Ultra laser job",
+      "short": "F1 Ultra laser",
+      "station": "S5 · xTool F1 Ultra",
+      "approved": false
+    },
+    {
+      "id": "s6-prusa",
+      "title": "Prusa XL print job",
+      "short": "Prusa XL",
+      "station": "S6 · Prusa XL",
+      "approved": false
+    }
+  ]
+}

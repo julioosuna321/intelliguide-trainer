@@ -1,0 +1,38 @@
+{
+  "id": "s3-laser-conveyor",
+  "title": "Laser conveyor setup",
+  "station": "S3 · xTool Auto Streamline",
+  "short": "Laser conveyor",
+  "version": "0.1-draft",
+  "approved": false,
+  "estMinutes": 6,
+  "source": "Classmate xTool conveyor guide (ie6000-hw1-site.pages.dev)",
+  "steps": [
+    {
+      "id": "s3-1",
+      "title": "Check the mounting",
+      "text": "Fastening pieces fitted to the F1 Ultra. Supervisor checks the mounting."
+    },
+    {
+      "id": "s3-2",
+      "title": "Connect the cable",
+      "text": "With power off, connect the 90° cable from the conveyor to the laser's peripheral port."
+    },
+    {
+      "id": "s3-3",
+      "title": "Set conveyor mode",
+      "text": "In xTool Creative Space, set Working Mode to Conveyor."
+    },
+    {
+      "id": "s3-4",
+      "title": "Calibrate",
+      "text": "Burn 100 mm marks and measure them to set the step distance. Only with the supervisor."
+    },
+    {
+      "id": "s3-5",
+      "title": "Load parts",
+      "text": "Load identical parts, not overlapping.",
+      "hazard": "Enclosure no more than 5 mm above the material. Keep hands clear."
+    }
+  ]
+}

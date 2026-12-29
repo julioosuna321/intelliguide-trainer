@@ -1,0 +1,49 @@
+{
+  "id": "s6-prusa",
+  "title": "Prusa XL print job",
+  "station": "S6 · Prusa XL",
+  "short": "Prusa XL",
+  "version": "0.1-draft",
+  "approved": false,
+  "estMinutes": 10,
+  "source": "Classmate Prusa XL guide (jolly-cucurucho-81b199.netlify.app); IE 6000 Assignment 2 printer rule",
+  "steps": [
+    {
+      "id": "s6-1",
+      "title": "Prepare the model",
+      "text": "Use the approved model file."
+    },
+    {
+      "id": "s6-2",
+      "title": "Slice",
+      "text": "Slice it in PrusaSlicer with the approved settings."
+    },
+    {
+      "id": "s6-3",
+      "title": "Printer & material",
+      "text": "Check the bed and load the right filament.",
+      "hazard": "Hot nozzle and bed. Don't touch heated parts."
+    },
+    {
+      "id": "s6-4",
+      "title": "Load & verify job",
+      "text": "Send the job to the printer and double-check it."
+    },
+    {
+      "id": "s6-5",
+      "title": "Calibrate & heat",
+      "text": "Let the printer calibrate and heat up.",
+      "hazard": "Moving parts. Keep hands clear."
+    },
+    {
+      "id": "s6-6",
+      "title": "Watch the first layer",
+      "text": "Check it sticks and looks even. Stop the print if it doesn't."
+    },
+    {
+      "id": "s6-7",
+      "title": "Finish safely",
+      "text": "Wait for cool-down, remove the part, clean up."
+    }
+  ]
+}

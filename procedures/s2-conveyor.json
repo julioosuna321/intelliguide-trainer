@@ -1,0 +1,54 @@
+{
+  "id": "s2-conveyor",
+  "title": "Incoming conveyor start-up",
+  "station": "S2 · Vention Dorner 2200",
+  "version": "0.1-draft",
+  "approved": false,
+  "estMinutes": 6,
+  "source": "Classmate conveyor guide (ie6000-hwk01-git.vercel.app/conveyor)",
+  "steps": [
+    {
+      "id": "s2-1",
+      "title": "Clear the area",
+      "text": "Make sure nothing and nobody is on or around the belt."
+    },
+    {
+      "id": "s2-2",
+      "title": "Guards & e-stop",
+      "text": "Guards in place. Locate the e-stop.",
+      "hazard": "Drive is not safety-rated: it may keep running after e-stop unless extra wiring was added."
+    },
+    {
+      "id": "s2-3",
+      "title": "Power up",
+      "text": "Power up the conveyor as your supervisor shows you."
+    },
+    {
+      "id": "s2-4",
+      "title": "Control mode",
+      "text": "Select keypad or Digital I/O, as approved. A flashing red light can be normal on keypad."
+    },
+    {
+      "id": "s2-5",
+      "title": "Set speed",
+      "text": "Use the approved speed only. Don't change drive parameters."
+    },
+    {
+      "id": "s2-6",
+      "title": "Load material",
+      "text": "Place material on the belt as instructed.",
+      "hazard": "Keep hands out of belt-to-pulley nip points."
+    },
+    {
+      "id": "s2-7",
+      "title": "Run",
+      "text": "Start the belt and watch the material move. Watch, don't touch."
+    },
+    {
+      "id": "s2-8",
+      "title": "Stop & hand off",
+      "text": "Stop the belt. Material is ready for the xArm 850 (S1). Lock out before clearing jams."
+    }
+  ],
+  "short": "Incoming conveyor"
+}

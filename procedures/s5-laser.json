@@ -1,0 +1,54 @@
+{
+  "id": "s5-laser",
+  "title": "F1 Ultra laser job",
+  "station": "S5 · xTool F1 Ultra",
+  "version": "0.1-draft",
+  "approved": false,
+  "estMinutes": 8,
+  "source": "Classmate xTool guide (ie6000-hw1-site.pages.dev); IE 6000 Assignment 2 laser rule",
+  "steps": [
+    {
+      "id": "s5-1",
+      "title": "Material & fire check",
+      "text": "Material approved for laser; ventilation on; fire precautions ready."
+    },
+    {
+      "id": "s5-2",
+      "title": "Lens protector off",
+      "text": "Remove the lens protector."
+    },
+    {
+      "id": "s5-3",
+      "title": "Access key",
+      "text": "Insert the access key. Key stays under supervisor control."
+    },
+    {
+      "id": "s5-4",
+      "title": "Release e-stop",
+      "text": "Twist to release the e-stop.",
+      "hazard": "Keep the e-stop reachable. It is not a power switch."
+    },
+    {
+      "id": "s5-5",
+      "title": "Exhaust & controller",
+      "text": "Exhaust pipe connected; touchscreen controller connected. No exhaust, no run."
+    },
+    {
+      "id": "s5-6",
+      "title": "Power on & connect",
+      "text": "Power on and connect to xTool Creative Space by USB-C or Wi-Fi."
+    },
+    {
+      "id": "s5-7",
+      "title": "Load approved job",
+      "text": "Open the approved engraving file and check the enclosure."
+    },
+    {
+      "id": "s5-8",
+      "title": "Start & watch",
+      "text": "Press Start and watch the job.",
+      "hazard": "Hands out of the processing area. Never look into the beam."
+    }
+  ],
+  "short": "F1 Ultra laser"
+}

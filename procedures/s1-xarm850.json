@@ -1,0 +1,43 @@
+{
+  "id": "s1-xarm850",
+  "title": "xArm 850 supervised cycle",
+  "station": "S1 · UFACTORY xArm 850",
+  "version": "0.1-draft",
+  "approved": false,
+  "estMinutes": 5,
+  "source": "Classmate xArm guide (anotherplace.com); IE 6000 Assignment 2 cobot rule",
+  "steps": [
+    {
+      "id": "s1-1",
+      "title": "Know its job",
+      "text": "Stacks material on staging, loads the laser conveyor, sets defects aside."
+    },
+    {
+      "id": "s1-2",
+      "title": "Workspace clear",
+      "text": "No people or loose objects inside the robot's reach.",
+      "hazard": "Stay outside the robot workspace whenever it can move."
+    },
+    {
+      "id": "s1-3",
+      "title": "Safety settings",
+      "text": "Supervisor confirms approved speed, payload, workspace and safety configuration."
+    },
+    {
+      "id": "s1-4",
+      "title": "Locate e-stop",
+      "text": "Find the e-stop and keep it within reach."
+    },
+    {
+      "id": "s1-5",
+      "title": "Approved program",
+      "text": "Supervisor starts an existing approved program. No new robot paths."
+    },
+    {
+      "id": "s1-6",
+      "title": "Watch one cycle",
+      "text": "Watch a full cycle from the marked spot, then confirm it finished normally."
+    }
+  ],
+  "short": "xArm 850"
+}

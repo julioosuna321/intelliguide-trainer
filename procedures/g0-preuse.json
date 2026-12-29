@@ -1,0 +1,53 @@
+{
+  "id": "g0-preuse",
+  "title": "Smart-glasses pre-use check",
+  "station": "Desk · before any session",
+  "version": "1.0",
+  "approved": false,
+  "estMinutes": 4,
+  "source": "Meta Ray-Ban Display safety guide & Ray-Ban FAQ; Assignment 2 checklist",
+  "steps": [
+    {
+      "id": "g0-1",
+      "title": "Supervisor present",
+      "text": "Confirm the instructor or authorised supervisor has approved this session."
+    },
+    {
+      "id": "g0-2",
+      "title": "Eye protection on",
+      "text": "Wear the lab's required safety eyewear.",
+      "hazard": "These glasses are NOT safety glasses or impact protection."
+    },
+    {
+      "id": "g0-3",
+      "title": "Inspect the hardware",
+      "text": "Check glasses, case and band for cracks, damage or heat. Do not use damaged parts."
+    },
+    {
+      "id": "g0-4",
+      "title": "Check charge",
+      "text": "Case light green (>95%) or orange (20–95%). Blinking orange: charge first."
+    },
+    {
+      "id": "g0-5",
+      "title": "Band fit",
+      "text": "Band on your writing hand, just past the wrist bone, module on top, snug."
+    },
+    {
+      "id": "g0-6",
+      "title": "Do Not Disturb",
+      "text": "Silence calls and notifications on the phone so they don't cover steps."
+    },
+    {
+      "id": "g0-7",
+      "title": "Tell people nearby",
+      "text": "Let people near you know the glasses have a camera."
+    },
+    {
+      "id": "g0-8",
+      "title": "Ready",
+      "text": "Pre-use check complete. Choose your station training next."
+    }
+  ],
+  "short": "Glasses pre-use check"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "s4-xarm6",
+  "title": "xArm 6 supervised cycle",
+  "station": "S4 · UFACTORY xArm 6",
+  "short": "xArm 6",
+  "version": "0.1-draft",
+  "approved": false,
+  "estMinutes": 5,
+  "source": "Classmate xArm guide (anotherplace.com); IE 6000 Assignment 2 cobot rule",
+  "steps": [
+    {
+      "id": "s4-1",
+      "title": "Know its job",
+      "text": "Handles parts after the laser and routes them to inspection, rework or shipping."
+    },
+    {
+      "id": "s4-2",
+      "title": "Workspace clear",
+      "text": "No people or loose objects inside the robot's reach.",
+      "hazard": "Stay outside the robot workspace whenever it can move."
+    },
+    {
+      "id": "s4-3",
+      "title": "Safety settings",
+      "text": "Supervisor confirms approved speed, payload, workspace and safety configuration."
+    },
+    {
+      "id": "s4-4",
+      "title": "Locate e-stop",
+      "text": "Find the e-stop and keep it within reach."
+    },
+    {
+      "id": "s4-5",
+      "title": "Watch a routing cycle",
+      "text": "Supervisor runs the approved program. Watch a part being routed from the marked spot."
+    },
+    {
+      "id": "s4-6",
+      "title": "Proof photo",
+      "text": "Photograph the finished card, boxed and taped, then confirm."
+    }
+  ]
+}
