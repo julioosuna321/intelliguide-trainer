@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=600, height=600, initial-scale=1">
+<meta name="description" content="IntelliGuide Trainer: step-by-step machine training for Meta Ray-Ban Display glasses (IntelliMake Phase 1 Factory) with a MIX Machine Agent.">
+<title>IntelliGuide Trainer</title>
+<link rel="stylesheet" href="src/style.css?v=2.2">
+</head>
+<body>
+  <!-- The glasses render this 600×600 area. Black = transparent on the additive display. -->
+  <main id="app" aria-live="polite"></main>
+
+  <!-- Desktop-only debug panel (?debug=1 and a wide window). Hidden on the glasses. -->
+  <aside id="debug" hidden>
+    <h2>MIX agent</h2>
+    <pre id="mixlog"></pre>
+    <h2>Event log</h2>
+    <pre id="log"></pre>
+    <h2>Completed runs</h2>
+    <pre id="runs"></pre>
+    <button id="copyRuns" type="button">Copy runs as CSV</button>
+    <button id="clearRuns" type="button">Clear runs</button>
+  </aside>
+
+  <script src="vendor/mqtt.min.js?v=5.17.0"></script>
+  <script type="module" src="src/app.js?v=2.2"></script>
+</body>
+</html>

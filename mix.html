@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIX Simulator · Task Board · IntelliMake Phase 1</title>
+<style>
+:root{--paper:#f6f5f0;--card:#fff;--ink:#14202e;--mute:#5d6874;--line:#e1ded4;--navy:#16263a;--yel:#f5b700;--yel2:#fff4cc;--red:#c8323f;--redbg:#fcebed;--green:#18865a;--greenbg:#e6f5ee;--blue:#2457c5;--bluebg:#e9effb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:6px solid var(--yel)}
+header h1{font-size:19px;margin:0}
+header h1 small{display:block;font-size:12px;font-weight:500;color:#9fb3c8;letter-spacing:.04em;text-transform:uppercase}
+.conn{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.conn input[type=checkbox]{width:auto}
+.conn input:not([type]){background:#0f1c2b;border:1px solid #2c4058;color:#fff;border-radius:6px;padding:6px 8px;font:13px ui-monospace,Menlo,monospace;width:270px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.03em}
+.pill.ok{background:var(--greenbg);color:var(--green)}.pill.bad{background:var(--redbg);color:var(--red)}.pill.wait{background:var(--yel2);color:#7a5b00}.pill.info{background:var(--bluebg);color:var(--blue)}.pill.mute{background:#eceae3;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;padding:16px 22px 40px}
+.col{display:grid;gap:16px;align-content:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+section h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+section h2 .n{font:700 11px ui-monospace,Menlo,monospace;background:var(--yel);padding:3px 6px;border-radius:5px}
+button{font:600 13px system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer}
+button:hover{border-color:var(--navy)}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.go{background:var(--green);color:#fff;border-color:var(--green)}
+button.no{background:#fff;color:var(--red);border-color:var(--red)}
+button.sm{padding:4px 8px;font-size:12px}
+.agent{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px}
+.agent .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.agent .top b{font-size:15px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:2px 10px;font-size:13px}
+.kv span{color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 12px ui-monospace,Menlo,monospace;background:#eef2f7;border-radius:6px;padding:2px 7px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.presets button{text-align:left;font-weight:600;padding:8px 10px;line-height:1.25}
+.presets button small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+details.custom summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--blue)}
+.form{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;align-items:center;margin-top:10px}
+.form label{font-size:13px;color:var(--mute)}
+.form input,.form select,.form textarea{font:13px ui-monospace,Menlo,monospace;padding:6px 8px;border:1px solid var(--line);border-radius:6px;width:100%}
+.form textarea{min-height:70px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding:6px}
+td{border-bottom:1px solid #f0eee8;padding:7px 6px;vertical-align:top}
+td .why{color:var(--mute);font-size:12px;margin-top:3px}
+.bar{height:6px;background:#eceae3;border-radius:3px;overflow:hidden;margin-top:5px;min-width:80px}
+.bar i{display:block;height:100%;background:var(--green)}
+.apr{border:2px solid var(--yel);background:var(--yel2);border-radius:10px;padding:12px;display:grid;gap:8px}
+.apr input{font:13px system-ui;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.empty{color:var(--mute);font-size:13px}
+.log{max-height:520px;overflow:auto;font:12px/1.35 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px}
+.log details{border-bottom:1px solid #f0eee8;padding:5px 8px}
+.log summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:62px 150px 1fr;gap:8px}
+.log summary::-webkit-details-marker{display:none}
+.log .tp{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log pre{margin:6px 0 2px;white-space:pre-wrap;background:#f7f6f2;padding:8px;border-radius:6px}
+.mt{font-weight:700}
+.mt.task_request{color:var(--blue)}.mt.task_response{color:#7a3fb0}.mt.execution_update{color:var(--green)}.mt.approval_request,.mt.approval_decision{color:#9a7300}.mt.status{color:#555}.mt.session_grant,.mt.session_revoked,.mt.checkin{color:#0e7490}
+.know li{margin:4px 0;font-size:13px}
+.note{font-size:12px;color:var(--mute)}
+@media(max-width:1100px){main{grid-template-columns:1fr}.presets{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1><small>IntelliMake Phase 1 · simulated</small>MIX · Task Board</h1>
+  <span id="mixconn" class="pill mute">not connected</span>
+  <div class="conn">
+    <input id="broker" aria-label="Broker URL">
+    <input id="ns" aria-label="Topic namespace" style="width:200px">
+    <button id="reconnect" class="pri">Connect</button>
+    <label class="pill mute" style="cursor:pointer"><input type="checkbox" id="outage"> MIX outage</label>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+    <section>
+      <h2><span class="n">1</span>Agents checked in to MIX</h2>
+      <div id="agents" class="empty">Waiting for agents. Open the IntelliGuide app on the glasses.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span>Post a task to the Task Board</h2>
+      <div class="presets" id="presets"></div>
+      <details class="custom"><summary>Write a custom task</summary>
+        <div class="form">
+          <label for="f-cap">Capability</label>
+          <select id="f-cap"><option>train_operator</option><option>assign_operator_task</option><option>provide_knowledge</option><option>move_material</option></select>
+          <label for="f-params">Parameters (JSON)</label>
+          <textarea id="f-params">{ "procedure_id": "g0-preuse", "trainee": "Newcomer A" }</textarea>
+          <label for="f-pri">Priority</label>
+          <select id="f-pri"><option>normal</option><option>high</option><option>low</option><option>emergency</option></select>
+          <label for="f-by">Requested by</label>
+          <input id="f-by" value="operations_agent">
+          <label for="f-target">Target agent</label>
+          <input id="f-target" placeholder="(any agent)">
+          <span></span><div class="row"><button id="f-post" class="pri">Post task</button><span id="f-err" class="note"></span></div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span>Waiting for human approval</h2>
+      <div class="row" style="margin-bottom:8px"><label class="note" for="approver">Approving as</label><input id="approver" style="font:13px system-ui;padding:5px 8px;border:1px solid var(--line);border-radius:6px" placeholder="Supervisor name"><span class="pill wait">role: supervisor</span></div>
+      <div id="approvals" class="empty">No approvals waiting.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span>Tasks</h2>
+      <div id="tasks" class="empty">No tasks yet.</div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2><span class="n">5</span>Knowledge</h2>
+      <div class="row" style="margin-bottom:8px">
+        <input id="kq" placeholder="topic, e.g. safety (empty = all)" style="font:13px system-ui;padding:6px 8px;border:1px solid var(--line);border-radius:6px;flex:1">
+        <button id="kask">Ask the glasses agent</button>
+      </div>
+      <div id="know" class="empty">No knowledge requested yet. Run records appear here after each task.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span>Message log <span class="note" id="count"></span></h2>
+      <div class="row" style="margin-bottom:8px">
+        <input id="filter" placeholder="filter by type, topic or task id" style="font:13px system-ui;padding:6px 8px;border:1px solid var(--line);border-radius:6px;flex:1">
+        <button id="export">Export log (JSON)</button>
+        <button id="clear">Clear</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+</main>
+
+<script src="vendor/mqtt.min.js?v=5.17.0"></script>
+<script type="module" src="src/mix-board.js?v=2.2"></script>
+</body>
+</html>
