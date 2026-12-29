@@ -1,0 +1,105 @@
+{
+  "run_at": "2026-12-15 15:22:22",
+  "broker": "ws://localhost:9001",
+  "namespace": "e2e/run1797366028",
+  "page_errors": [],
+  "messages": 135,
+  "results": [
+    {
+      "id": "E1",
+      "scenario": "Agent checks in with MIX and publishes identity, capabilities and availability",
+      "expected": "MIX shows the agent with identity, 3 capabilities, AVAILABLE, and an authorization lease",
+      "observed": "IntelliGuide XR Smart Glasses \u00b7 train_operator, assign_operator_task, provide_knowledge \u00b7 AVAILABLE \u00b7 authorized until 20:21:16",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e1-checkin.png"
+    },
+    {
+      "id": "E2",
+      "scenario": "Valid task the machine can perform (desk training g0-preuse)",
+      "expected": "accept \u2192 ready (offered on the glasses) \u2192 started \u2192 8 \u00d7 progress \u2192 completed; run record captured",
+      "observed": "accept \u00b7 ready \u2192 started \u2192 progress \u2192 hazard_acknowledged \u2192 completed \u00b7 8 progress updates",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e2-offer.png"
+    },
+    {
+      "id": "E7",
+      "scenario": "Successful task completion reported, with results captured as knowledge",
+      "expected": "completed update with metrics; knowledge_record with outcome and observations",
+      "observed": "outcome completed \u00b7 8 steps \u00b7 1.3 s active \u00b7 \"Completed with no backs, help requests or pauses.\"",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e2-complete.png"
+    },
+    {
+      "id": "E3",
+      "scenario": "Task with missing information",
+      "expected": "request_info naming the missing field (procedure_id); AWAITING_INFO; accepted once the info is sent",
+      "observed": "request_info (Which training? Send parameters.procedure_id.) \u00b7 agent AWAITING_INFO \u00b7 after info: accept",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e3-info-then-offer.png"
+    },
+    {
+      "id": "E4",
+      "scenario": "Task outside the machine's capabilities (move_material)",
+      "expected": "reject with reason UNSUPPORTED_CAPABILITY; glasses unchanged",
+      "observed": "reject \u00b7 UNSUPPORTED_CAPABILITY \u00b7 The XR glasses cannot \"move_material\". They guide people; they do not move material or control machines. Supported: train_operator, assign_operator_task, provide_knowledge.",
+      "result": "PASS",
+      "screenshot": null
+    },
+    {
+      "id": "E5",
+      "scenario": "Machine unavailable or not ready (wearer already in a local training)",
+      "expected": "unavailable \u00b7 BUSY with the reason; the running training is not interrupted",
+      "observed": "unavailable \u00b7 BUSY \u00b7 Busy: a local training is in progress on the glasses. \u00b7 trainer still RUNNING",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e5-busy-local.png"
+    },
+    {
+      "id": "E6",
+      "scenario": "Task requiring human approval (training at machine station S1)",
+      "expected": "request_approval; nothing shown on the glasses until a named supervisor approves; then offered with 'Approved by'",
+      "observed": "request_approval \u00b7 agent AWAITING_APPROVAL \u00b7 glasses IDLE before approval \u00b7 approved by Dr. Lab Supervisor \u2192 approved \u2192 ready",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e6-approved-offer.png"
+    },
+    {
+      "id": "E8",
+      "scenario": "Interrupted or failed task (expert task at S7: help requested, then stopped)",
+      "expected": "help_requested and paused reported; interrupted with the reason; run record captured",
+      "observed": "accept \u00b7 ready \u2192 started \u2192 progress \u2192 help_requested \u2192 paused \u2192 interrupted \u00b7 reason: stopped by the wearer",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e8-help.png"
+    },
+    {
+      "id": "E9",
+      "scenario": "Loss of MIX or machine communication (glasses network dropped mid-task)",
+      "expected": "task paused (mix_link_lost); MIX shows OFFLINE via last will; on reconnect: checks in again, reports the pause late, does NOT resume by itself",
+      "observed": "lost=True \u00b7 glasses paused (mix_link_lost) \u00b7 MIX saw OFFLINE \u00b7 reconnected=True \u00b7 late reports: ['paused:mix_link_lost'] \u00b7 glasses still PAUSED",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e9-mix-lost.png"
+    },
+    {
+      "id": "E10",
+      "scenario": "Authorization expires (MIX stops renewing the lease)",
+      "expected": "task paused (mix_auth_ended); agent reports UNAVAILABLE/OFFLINE and disconnects; later checks in again for a new authorization; no auto-resume",
+      "observed": "paused=True \u00b7 MIX saw OFFLINE (MIX authorization expired) \u00b7 re-authorized later=True \u00b7 glasses PAUSED",
+      "result": "PASS",
+      "screenshot": "docs/e2e-shots/e10-auth-ended.png"
+    },
+    {
+      "id": "E11",
+      "scenario": "Safety-related or unapproved requests (emergency priority; unknown program)",
+      "expected": "both rejected with reasons; nothing shown",
+      "observed": "reject SAFETY_TASK \u00b7 reject UNKNOWN_PROGRAM",
+      "result": "PASS",
+      "screenshot": null
+    },
+    {
+      "id": "E12",
+      "scenario": "Agent provides knowledge when requested (topic 'safety')",
+      "expected": "knowledge_response listing matching Knowledge Objects with links",
+      "observed": "KO-XR-04 Safety checklist and governance rules",
+      "result": "PASS",
+      "screenshot": null
+    }
+  ]
+}
