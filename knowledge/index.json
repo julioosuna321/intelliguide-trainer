@@ -1,0 +1,37 @@
+{
+  "schema": "intellimake.knowledge-index/1.0",
+  "agent_id": "agent-xr-glasses-01",
+  "base_urls": {
+    "app": "https://intelliguide-trainer.julioosunakelly.workers.dev/",
+    "site": "https://intelliguide.julioosunakelly.workers.dev/"
+  },
+  "objects": [
+    { "ko_id": "KO-XR-01", "title": "Machine identity and capability profile", "type": "capability_profile", "version": "2.0", "updated": "2026-12-10",
+      "url": "agent/profile.json", "summary": "Who the glasses agent is, what it can and cannot do, limits, approvals and safe-state rules.",
+      "keywords": ["identity", "capabilities", "profile", "limits", "approval"] },
+    { "ko_id": "KO-XR-02", "title": "Standard operating procedure (IG-SOP-002)", "type": "sop", "version": "0.1", "updated": "2026-12-10",
+      "url": "https://intelliguide.julioosunakelly.workers.dev/#operate", "summary": "How to prepare, connect, set up, run, monitor and shut down the glasses and Neural Band, including how to use the band.",
+      "keywords": ["sop", "operate", "procedure", "neural band", "gestures", "shutdown"] },
+    { "ko_id": "KO-XR-03", "title": "Approved machine programs (procedure files)", "type": "program", "version": "2.0", "updated": "2026-12-10",
+      "url": "procedures/index.json", "summary": "The 7 approved procedure files the agent can load (g0 desk check and S1–S6 training drafts), validated on load.",
+      "keywords": ["program", "procedure", "training", "g0", "s1", "s2", "s4", "s5", "s6", "s7"] },
+    { "ko_id": "KO-XR-04", "title": "Safety checklist and governance rules", "type": "safety_checklist", "version": "2.0", "updated": "2026-12-10",
+      "url": "knowledge/safety.json", "summary": "Pre-use checklist plus what the agent does automatically, what needs a human, what it must never do, and what forces a safe state.",
+      "keywords": ["safety", "checklist", "approval", "prohibited", "safe state", "ppe"] },
+    { "ko_id": "KO-XR-05", "title": "MIX topics and message definitions", "type": "message_definitions", "version": "1.0", "updated": "2026-12-10",
+      "url": "knowledge/message-definitions.json", "summary": "Every MQTT topic the agent uses and the JSON structure of each message, with examples.",
+      "keywords": ["mix", "mqtt", "topics", "messages", "task_request", "task_response", "status"] },
+    { "ko_id": "KO-XR-06", "title": "Test results (M3 program and M4 agent)", "type": "test_results", "version": "2.0", "updated": "2026-12-10",
+      "url": "docs/M4-REPORT.md", "summary": "Automated, simulated and on-device tests, including the 8 required agent scenarios with expected and observed responses.",
+      "keywords": ["tests", "results", "scenarios", "issue log"] },
+    { "ko_id": "KO-XR-07", "title": "Common faults and recovery", "type": "faults", "version": "1.0", "updated": "2026-12-10",
+      "url": "knowledge/faults.json", "summary": "What can go wrong with the glasses, band, app and MIX link, how it shows, and how to recover.",
+      "keywords": ["faults", "recovery", "troubleshooting", "offline", "battery", "band"] },
+    { "ko_id": "KO-XR-08", "title": "Lessons learned", "type": "lessons_learned", "version": "1.0", "updated": "2026-12-10",
+      "url": "knowledge/lessons-learned.json", "summary": "What we learned operating, programming and agentifying the glasses (M2–M4).",
+      "keywords": ["lessons", "learned", "reflection", "improvements"] },
+    { "ko_id": "KO-XR-09", "title": "Program documentation (Assignment 3 report)", "type": "program_documentation", "version": "1.4", "updated": "2026-12-01",
+      "url": "docs/M3-REPORT.md", "summary": "Task definition, state machine, I/O, tests and revisions of the IntelliGuide Trainer program.",
+      "keywords": ["program", "state machine", "trainer", "m3"] }
+  ]
+}

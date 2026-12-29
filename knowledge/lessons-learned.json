@@ -1,0 +1,74 @@
+{
+  "schema": "intellimake.knowledge-object/1.0",
+  "ko_id": "KO-XR-08",
+  "title": "Lessons learned",
+  "version": "1.0",
+  "updated": "2026-12-10",
+  "lessons": [
+    {
+      "assignment": "M2",
+      "phase": "Operate",
+      "lesson": "The glasses are not PPE and the display can distract: the procedure keeps the wearer at an observation point and only reads the display when the machine is idle."
+    },
+    {
+      "assignment": "M2",
+      "phase": "Operate",
+      "lesson": "Newcomers did not know how the Neural Band works, so the SOP now teaches the gestures with a practice drill before any procedure."
+    },
+    {
+      "assignment": "M3",
+      "phase": "Program",
+      "lesson": "The glasses ignore programmatic focus(): the app must not rely on moving the selection. A pinch with nothing selected presses the main button (R8)."
+    },
+    {
+      "assignment": "M3",
+      "phase": "Program",
+      "lesson": "Scroll containers (overflow:hidden) become selectable as a whole on the glasses; overflow:clip avoids it (R7)."
+    },
+    {
+      "assignment": "M3",
+      "phase": "Program",
+      "lesson": "The display never sleeps and removing the glasses does not hide the page, so 'pause on display sleep' cannot be relied on (R3, R9). The wearer pauses manually."
+    },
+    {
+      "assignment": "M3",
+      "phase": "Program",
+      "lesson": "The Web App needs the phone's internet to open (D07). It fails safe, but there is no offline mode yet."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "A silently dropped network is only noticed after the MQTT keep-alive (10–15 s); messages sent in that window are lost. The agent now re-states the task after every reconnect (I2)."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "Two connections from one agent after a reconnect caused confusing status. Events from replaced connections are now ignored (I3)."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "When authorization ends, the agent must stop checking in until it has really disconnected, or it can be re-authorized in the same breath (I4)."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "Status must say UNAVAILABLE, not PAUSED, when authorization has ended, or MIX thinks the task can continue (I1)."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "Human approval belongs at two levels: the supervisor approves machine-station work on MIX, and the wearer still chooses to start on the glasses."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "A Web App cannot use the camera, so the business-card photo (glasses → MIX) needs a Device Access Toolkit phone app in a later phase."
+    },
+    {
+      "assignment": "M4",
+      "phase": "Agentify",
+      "lesson": "A public test broker is fine for a class demo but has no security; a real MIX needs authenticated, encrypted connections and per-agent topic permissions."
+    }
+  ]
+}

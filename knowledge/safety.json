@@ -1,0 +1,67 @@
+{
+  "schema": "intellimake.knowledge-object/1.0",
+  "ko_id": "KO-XR-04",
+  "title": "Safety checklist and governance rules",
+  "version": "2.0",
+  "updated": "2026-12-10",
+  "pre_use_checklist": [
+    "Approval confirmed; supervisor present",
+    "Lab eyewear and station PPE on (the smart glasses are not PPE)",
+    "E-stop and exits located",
+    "Glasses, case and band undamaged; contacts clean",
+    "Nothing hot or abnormal",
+    "Charge recorded: glasses, band, phone",
+    "No explosive dust; room 0–35 °C",
+    "Glasses and band connected; Neural Band gestures practised",
+    "Updates done; Do Not Disturb on",
+    "People nearby told about recording",
+    "At the observation point, outside the machine workspace"
+  ],
+  "shutdown_checklist": [
+    "All captures stopped",
+    "Footage imported and reviewed",
+    "Non-consenting people deleted",
+    "Glasses off; band removed",
+    "Lenses cleaned; glasses docked; band charging",
+    "Battery at end recorded",
+    "Issues and maintenance logged",
+    "Supervisor sign-off"
+  ],
+  "agent_governance": {
+    "automatic": [
+      "Check in, publish identity, capabilities, status and heartbeats",
+      "Evaluate tasks and reply with a reason",
+      "Accept desk-only tasks that pass every check",
+      "Load approved procedure files and validate them",
+      "Publish progress, completion and interruption events",
+      "Pause an active task when the MIX link is lost or authorization ends",
+      "Answer knowledge requests and record run results"
+    ],
+    "requires_human_approval": [
+      "Any task at a machine station (supervisor, on the Task Board)",
+      "Starting any MIX task on the glasses (wearer pinches Start; can Decline)",
+      "Resuming after any pause, including after a MIX outage (wearer)",
+      "Stopping a training early (wearer confirms)",
+      "Adding or changing procedure files (instructor approval, outside the agent)"
+    ],
+    "prohibited": [
+      "Commanding, starting or stopping any machine",
+      "Acting as or replacing an emergency stop, guard or interlock",
+      "Accepting emergency or safety-stop tasks",
+      "Showing steps that are not in an approved procedure file or in the task text (no AI-generated instructions)",
+      "Skipping a hazard acknowledgement",
+      "Resuming a paused task automatically",
+      "Hiding faults, missing information or failed checks",
+      "Taking MIX tasks without a valid MIX authorization"
+    ],
+    "forced_safe_state": [
+      "MIX connection lost → pause the active task, show a warning, report on reconnect",
+      "Authorization expired or revoked → pause, report UNAVAILABLE, disconnect, re-check-in needed",
+      "Invalid procedure file → FAULTED, nothing shown",
+      "Wearer asks for help → PAUSED (help)",
+      "Battery below 20 % → no new tasks",
+      "App closed → MIX receives OFFLINE (last will)"
+    ],
+    "safe_state_definition": "No task active on the glasses: training list shown (or task paused with a hazard re-shown on resume), nothing waiting for the wearer, status published to MIX."
+  }
+}

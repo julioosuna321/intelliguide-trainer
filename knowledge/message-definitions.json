@@ -1,0 +1,898 @@
+{
+  "schema": "intellimake.knowledge-object/1.0",
+  "ko_id": "KO-XR-05",
+  "title": "MIX topics and message definitions",
+  "version": "1.1",
+  "updated": "2026-12-14",
+  "namespace": {
+    "default": "intellimake/ie6000/p1",
+    "note": "<ns> keeps our messages apart on a shared broker; a real MIX would assign it with the credentials."
+  },
+  "transport": "MQTT 3.1.1 over secure WebSocket, QoS 1, JSON payloads (UTF-8)",
+  "common_fields": {
+    "message_type": "string",
+    "message_id": "string, unique per agent (agent messages)",
+    "agent_id": "string",
+    "timestamp": "ISO 8601 UTC",
+    "task_id": "string, on every task-related message"
+  },
+  "topics": [
+    {
+      "name": "checkin",
+      "topic": "<ns>/mix/checkin",
+      "direction": "agent → MIX",
+      "purpose": "Check in and ask for an authorization lease",
+      "retained": "no"
+    },
+    {
+      "name": "session",
+      "topic": "<ns>/mix/session/<agent_id>",
+      "direction": "MIX → agent",
+      "purpose": "session_grant (token, expires_at) or session_revoked",
+      "retained": "no"
+    },
+    {
+      "name": "identity",
+      "topic": "<ns>/agents/<agent_id>/identity",
+      "direction": "agent → MIX",
+      "purpose": "Digital identity",
+      "retained": "yes"
+    },
+    {
+      "name": "capabilities",
+      "topic": "<ns>/agents/<agent_id>/capabilities",
+      "direction": "agent → MIX",
+      "purpose": "Capability description, limits, safety rules",
+      "retained": "yes"
+    },
+    {
+      "name": "status",
+      "topic": "<ns>/agents/<agent_id>/status",
+      "direction": "agent → MIX",
+      "purpose": "Current state; last will publishes OFFLINE",
+      "retained": "yes"
+    },
+    {
+      "name": "location",
+      "topic": "<ns>/agents/<agent_id>/location",
+      "direction": "agent → MIX",
+      "purpose": "Last station the wearer scanned (QR), v2.1",
+      "retained": "yes"
+    },
+    {
+      "name": "heartbeat",
+      "topic": "<ns>/agents/<agent_id>/heartbeat",
+      "direction": "agent → MIX",
+      "purpose": "Every 20 s; renews the lease",
+      "retained": "no"
+    },
+    {
+      "name": "tasks",
+      "topic": "<ns>/taskboard/tasks",
+      "direction": "MIX → agents",
+      "purpose": "task_request (also used to send missing info)",
+      "retained": "no"
+    },
+    {
+      "name": "responses",
+      "topic": "<ns>/taskboard/responses",
+      "direction": "agent → MIX",
+      "purpose": "task_response: accept / reject / request_info / request_approval / unavailable",
+      "retained": "no"
+    },
+    {
+      "name": "updates",
+      "topic": "<ns>/taskboard/updates",
+      "direction": "agent → MIX",
+      "purpose": "execution_update: ready, started, progress, hazard_acknowledged, paused, resumed, help_requested, completed, interrupted, declined, failed, resync",
+      "retained": "no"
+    },
+    {
+      "name": "control",
+      "topic": "<ns>/agents/<agent_id>/control",
+      "direction": "MIX → agent",
+      "purpose": "cancel_task",
+      "retained": "no"
+    },
+    {
+      "name": "approval requests",
+      "topic": "<ns>/approvals/requests",
+      "direction": "agent → MIX",
+      "purpose": "approval_request for a supervisor",
+      "retained": "no"
+    },
+    {
+      "name": "approval decisions",
+      "topic": "<ns>/approvals/decisions/<agent_id>",
+      "direction": "MIX → agent",
+      "purpose": "approval_decision (approved/denied, decided_by, approver_role)",
+      "retained": "no"
+    },
+    {
+      "name": "knowledge requests",
+      "topic": "<ns>/knowledge/requests",
+      "direction": "MIX → agent",
+      "purpose": "knowledge_request (topic or empty)",
+      "retained": "no"
+    },
+    {
+      "name": "knowledge responses",
+      "topic": "<ns>/knowledge/responses",
+      "direction": "agent → MIX",
+      "purpose": "knowledge_response with Knowledge Object links",
+      "retained": "no"
+    },
+    {
+      "name": "knowledge records",
+      "topic": "<ns>/knowledge/records",
+      "direction": "agent → MIX",
+      "purpose": "knowledge_record: run results and observations after each task",
+      "retained": "no"
+    }
+  ],
+  "decisions": {
+    "accept": "All checks passed; program will be offered to the wearer",
+    "reject": "Cannot or must not do it (reason_code: MALFORMED, UNSUPPORTED_CAPABILITY, SAFETY_TASK, UNKNOWN_PROGRAM, UNKNOWN_STATION, OUTSIDE_LIMITS, APPROVAL_DENIED, APPROVAL_TIMEOUT, INFO_TIMEOUT)",
+    "request_info": "Required parameters missing (lists missing and allowed values)",
+    "request_approval": "A named supervisor must approve first (approval_id)",
+    "unavailable": "Temporarily cannot (NOT_AUTHORIZED, BUSY, LOW_BATTERY, PROGRAM_NOT_READY, DUPLICATE)"
+  },
+  "agent_states": [
+    "OFFLINE",
+    "AVAILABLE",
+    "PREPARING",
+    "AWAITING_INFO",
+    "AWAITING_APPROVAL",
+    "READY",
+    "RUNNING",
+    "PAUSED",
+    "COMPLETED",
+    "FAULTED",
+    "UNAVAILABLE"
+  ],
+  "examples": {
+    "identity": {
+      "topic": "<ns>/agents/agent-xr-glasses-01/identity",
+      "example": {
+        "message_type": "identity",
+        "message_id": "agent-xr-glasses-01-2",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.015Z",
+        "identity": {
+          "agent_id": "agent-xr-glasses-01",
+          "machine_id": "ig-xr-01",
+          "name": "IntelliGuide XR Smart Glasses",
+          "type": "Human-interface wearable (in-lens display glasses + EMG wristband)",
+          "manufacturer": "Meta (with EssilorLuxottica / Ray-Ban)",
+          "model": "Meta Ray-Ban Display + Meta Neural Band",
+          "software": {
+            "app": "IntelliGuide Trainer (Meta Ray-Ban Display Web App)",
+            "version": "2.0"
+          },
+          "location": {
+            "site": "IntelliMake Phase 1 Factory (IE 6000 lab)",
+            "home": "Glasses station: charging case on the desk beside the line",
+            "mobile": true,
+            "note": "Worn by the operator, so the agent can serve any station S1–S7."
+          },
+          "role": "Human layer of the Phase 1 line. Delivers step-by-step training to newcomers (Case 1) and task assignments to experienced operators (Case 2), and reports the operator's progress back to MIX. It never moves material or controls a machine.",
+          "interfaces": [
+            {
+              "name": "MIX",
+              "kind": "MQTT 3.1.1/5 over secure WebSocket",
+              "direction": "both",
+              "use": "check-in, identity, capabilities, status, tasks, approvals, events, knowledge"
+            },
+            {
+              "name": "Glasses display",
+              "kind": "Meta Ray-Ban Display Web App (HTML/CSS/JS over HTTPS, 600 × 600)",
+              "direction": "agent → operator",
+              "use": "instructions, hazards, task offers"
+            },
+            {
+              "name": "Meta Neural Band",
+              "kind": "sEMG gestures (swipe, pinch, back)",
+              "direction": "operator → agent",
+              "use": "select, confirm, back"
+            },
+            {
+              "name": "Glasses touchpad",
+              "kind": "touch",
+              "direction": "operator → agent",
+              "use": "backup input"
+            },
+            {
+              "name": "Local API",
+              "kind": "JavaScript window.IntelliGuide + 'intelliguide:event' DOM events",
+              "direction": "both",
+              "use": "testing and integration"
+            }
+          ],
+          "authorized": {
+            "systems": [
+              "mix",
+              "operations_agent",
+              "task_board"
+            ],
+            "approvers": [
+              "supervisor"
+            ],
+            "operators": [
+              "wearer (newcomer or expert, named in the task)"
+            ],
+            "note": "Only messages on the approved MIX topics are acted on. Only a supervisor decision on the approvals topic counts as approval."
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "topic": "<ns>/agents/agent-xr-glasses-01/capabilities",
+      "example": {
+        "message_type": "capabilities",
+        "message_id": "agent-xr-glasses-01-3",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.016Z",
+        "capabilities": [
+          {
+            "id": "train_operator",
+            "summary": "Guide a newcomer through an approved station procedure, one step at a time, with hazard acknowledgement.",
+            "use_case": "Case 1 · newcomer training",
+            "parameters": {
+              "procedure_id": {
+                "required": true,
+                "type": "string",
+                "allowed": [
+                  "g0-preuse",
+                  "s1-xarm850",
+                  "s2-conveyor",
+                  "s3-laser-conveyor",
+                  "s4-xarm6",
+                  "s5-laser",
+                  "s6-prusa"
+                ]
+              },
+              "trainee": {
+                "required": false,
+                "type": "string",
+                "note": "Name or ID of the person wearing the glasses"
+              }
+            },
+            "inputs_and_materials": [
+              "Charged glasses and Neural Band",
+              "Paired phone with internet",
+              "Approved procedure file",
+              "Trainee wearing lab eye protection"
+            ],
+            "outputs": [
+              "Run record: steps confirmed, active time, backs, help requests, pauses",
+              "JOB_COMPLETE or interruption event"
+            ],
+            "operating_limits": {
+              "max_steps": 30,
+              "step_text_max_chars": 160,
+              "hazard_text_max_chars": 120,
+              "max_estimated_minutes": 30,
+              "min_battery_percent": 20
+            },
+            "required_programs": [
+              "procedures/<procedure_id>.json (validated on load)"
+            ],
+            "estimated_cycle_time": {
+              "g0-preuse": "mean 37 s on device (5 runs, M3)",
+              "station procedures": "estMinutes in each procedure file"
+            },
+            "approval": {
+              "automatic": "Desk procedures (g0-preuse)",
+              "supervisor": "Any procedure at a machine station (S1–S6): these are training drafts and need a supervisor present",
+              "operator": "The wearer always starts the task on the glasses (pinch Start) and can decline"
+            }
+          },
+          {
+            "id": "assign_operator_task",
+            "summary": "Show an experienced operator a task at a station, with an optional hazard warning, and report when they confirm it is done.",
+            "use_case": "Case 2 · expert tasking",
+            "parameters": {
+              "station": {
+                "required": true,
+                "type": "string",
+                "allowed": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6",
+                  "S7",
+                  "Desk"
+                ]
+              },
+              "instruction": {
+                "required": true,
+                "type": "string",
+                "max_chars": 160
+              },
+              "hazard": {
+                "required": false,
+                "type": "string",
+                "max_chars": 120
+              },
+              "operator": {
+                "required": false,
+                "type": "string"
+              }
+            },
+            "inputs_and_materials": [
+              "Charged glasses and Neural Band",
+              "Paired phone with internet",
+              "Instruction written by a person or an approved agent"
+            ],
+            "outputs": [
+              "Operator acknowledgement",
+              "Done confirmation with time taken",
+              "Interruption or help events"
+            ],
+            "operating_limits": {
+              "step_text_max_chars": 160,
+              "hazard_text_max_chars": 120,
+              "min_battery_percent": 20
+            },
+            "required_programs": [
+              "Built-in 2-step task template (go to station → do the task), validated like any procedure"
+            ],
+            "estimated_cycle_time": "Depends on the task; reported per run",
+            "approval": {
+              "automatic": "Stations without machines (S7 shipping, Desk)",
+              "supervisor": "Machine stations (S1–S6)",
+              "operator": "The wearer always accepts the task on the glasses and can decline"
+            }
+          },
+          {
+            "id": "provide_knowledge",
+            "summary": "Return the Knowledge Objects the agent holds (profile, SOP, programs, checklist, message definitions, tests, faults, lessons).",
+            "parameters": {
+              "topic": {
+                "required": false,
+                "type": "string",
+                "note": "Keyword or ko_id; empty returns the index"
+              }
+            },
+            "approval": {
+              "automatic": "Always"
+            }
+          }
+        ],
+        "not_capable_of": [
+          "Moving, loading or inspecting material",
+          "Starting, stopping or changing any machine (it is not connected to any machine controller)",
+          "Acting as an emergency stop or safety device",
+          "Taking photos or video through a Web App (the camera is only available to phone apps built with Meta's Device Access Toolkit)"
+        ],
+        "unavailable_when": [
+          "Not checked in to MIX, or MIX authorization expired or revoked",
+          "The glasses app is closed or offline (MIX sees OFFLINE through the last-will message)",
+          "Another task or a local training is in progress",
+          "Waiting for a supervisor approval on another task",
+          "Glasses battery below 20 %",
+          "A procedure file failed validation (FAULTED)"
+        ],
+        "safety": {
+          "automatic": [
+            "Check in, publish identity, capabilities, status and heartbeats",
+            "Evaluate tasks and reply with a reason",
+            "Accept desk-only tasks that pass every check",
+            "Load approved procedure files and validate them",
+            "Publish progress, completion and interruption events",
+            "Pause an active task when the MIX link is lost or authorization ends",
+            "Answer knowledge requests and record run results"
+          ],
+          "requires_human_approval": [
+            "Any task at a machine station (supervisor, on the Task Board)",
+            "Starting any MIX task on the glasses (wearer pinches Start; can Decline)",
+            "Resuming after any pause, including after a MIX outage (wearer)",
+            "Stopping a training early (wearer confirms)",
+            "Adding or changing procedure files (instructor approval, outside the agent)"
+          ],
+          "prohibited": [
+            "Commanding, starting or stopping any machine",
+            "Acting as or replacing an emergency stop, guard or interlock",
+            "Accepting emergency or safety-stop tasks",
+            "Showing steps that are not in an approved procedure file or in the task text (no AI-generated instructions)",
+            "Skipping a hazard acknowledgement",
+            "Resuming a paused task automatically",
+            "Hiding faults, missing information or failed checks",
+            "Taking MIX tasks without a valid MIX authorization"
+          ],
+          "forced_safe_state": [
+            "MIX connection lost → pause the active task, show a warning, report on reconnect",
+            "Authorization expired or revoked → pause, report UNAVAILABLE, disconnect, re-check-in needed",
+            "Invalid procedure file → FAULTED, nothing shown",
+            "Wearer asks for help → PAUSED (help)",
+            "Battery below 20 % → no new tasks",
+            "App closed → MIX receives OFFLINE (last will)"
+          ],
+          "safe_state_definition": "No task active on the glasses: training list shown (or task paused with a hazard re-shown on resume), nothing waiting for the wearer, status published to MIX."
+        }
+      }
+    },
+    "checkin": {
+      "topic": "<ns>/mix/checkin",
+      "example": {
+        "message_type": "checkin",
+        "message_id": "agent-xr-glasses-01-4",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.018Z",
+        "machine_id": "ig-xr-01",
+        "name": "IntelliGuide XR Smart Glasses",
+        "capabilities": [
+          "train_operator",
+          "assign_operator_task",
+          "provide_knowledge"
+        ],
+        "software": {
+          "app": "IntelliGuide Trainer (Meta Ray-Ban Display Web App)",
+          "version": "2.0"
+        }
+      }
+    },
+    "status": {
+      "topic": "<ns>/agents/agent-xr-glasses-01/status",
+      "example": {
+        "message_type": "status",
+        "message_id": "agent-xr-glasses-01-5",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.018Z",
+        "state": "UNAVAILABLE",
+        "reason": "not checked in",
+        "task_id": null,
+        "program": null,
+        "step": null,
+        "total_steps": null,
+        "battery": 100,
+        "authorized_until": null
+      }
+    },
+    "session_grant": {
+      "topic": "<ns>/mix/session/agent-xr-glasses-01",
+      "example": {
+        "message_type": "session_grant",
+        "agent_id": "agent-xr-glasses-01",
+        "token": "tok-agent-xr-glasses-01-1",
+        "expires_at": "2026-12-10T12:02:46.057Z",
+        "lease_seconds": 45,
+        "timestamp": "2026-12-10T12:02:01.057Z"
+      }
+    },
+    "task_request": {
+      "topic": "<ns>/taskboard/tasks",
+      "example": {
+        "message_type": "task_request",
+        "task_id": "TASK-001",
+        "target_capability": "train_operator",
+        "parameters": {
+          "procedure_id": "g0-preuse",
+          "trainee": "Newcomer A"
+        },
+        "priority": "normal",
+        "requested_by": "operations_agent",
+        "timestamp": "2026-12-10T12:02:01.215Z"
+      }
+    },
+    "task_response:accept": {
+      "topic": "<ns>/taskboard/responses",
+      "example": {
+        "message_type": "task_response",
+        "message_id": "agent-xr-glasses-01-7",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.219Z",
+        "task_id": "TASK-001",
+        "in_reply_to": null,
+        "target_capability": "train_operator",
+        "decision": "accept",
+        "reason_code": "OK",
+        "reason": "Desk training \"Smart-glasses pre-use check\" accepted. It will be offered to the wearer."
+      }
+    },
+    "execution_update:ready": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-10",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.255Z",
+        "task_id": "TASK-001",
+        "capability": "train_operator",
+        "event": "ready",
+        "state": "READY",
+        "program": "g0-preuse",
+        "steps": 8,
+        "detail": "Program loaded and offered to the wearer. Waiting for the wearer to start."
+      }
+    },
+    "execution_update:started": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-11",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.946Z",
+        "task_id": "TASK-001",
+        "capability": "train_operator",
+        "event": "started",
+        "state": "RUNNING",
+        "detail": "Wearer started the task on the glasses.",
+        "total_steps": 8
+      }
+    },
+    "heartbeat": {
+      "topic": "<ns>/agents/agent-xr-glasses-01/heartbeat",
+      "example": {
+        "message_type": "heartbeat",
+        "message_id": "agent-xr-glasses-01-13",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:01.999Z",
+        "state": "RUNNING",
+        "token": "tok-agent-xr-glasses-01-1"
+      }
+    },
+    "execution_update:progress": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-15",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:02.174Z",
+        "task_id": "TASK-001",
+        "capability": "train_operator",
+        "event": "progress",
+        "state": "RUNNING",
+        "step": 1,
+        "step_id": "g0-1",
+        "total_steps": 8,
+        "percent": 13,
+        "step_duration_ms": 226
+      }
+    },
+    "execution_update:hazard_acknowledged": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-17",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:02.330Z",
+        "task_id": "TASK-001",
+        "capability": "train_operator",
+        "event": "hazard_acknowledged",
+        "state": "RUNNING",
+        "step": 2,
+        "step_id": "g0-2"
+      }
+    },
+    "execution_update:completed": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-31",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:03.318Z",
+        "task_id": "TASK-001",
+        "capability": "train_operator",
+        "event": "completed",
+        "state": "COMPLETED",
+        "metrics": {
+          "totalMs": 1371,
+          "activeMs": 1371,
+          "stepsConfirmed": 8,
+          "stepDurationsMs": [
+            226,
+            287,
+            150,
+            140,
+            137,
+            145,
+            143,
+            139
+          ],
+          "backs": 0,
+          "helps": 0,
+          "pauses": 0,
+          "hazardsAcked": 1
+        }
+      }
+    },
+    "knowledge_record": {
+      "topic": "<ns>/knowledge/records",
+      "example": {
+        "message_type": "knowledge_record",
+        "message_id": "agent-xr-glasses-01-32",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:03.318Z",
+        "ko_type": "run_record",
+        "task_id": "TASK-001",
+        "capability": "train_operator",
+        "program": "g0-preuse",
+        "station": "Desk",
+        "outcome": "completed",
+        "requested_by": "operations_agent",
+        "approval": null,
+        "metrics": {
+          "active_s": 1.4,
+          "total_s": 1.4,
+          "steps": 8,
+          "backs": 0,
+          "helps": 0,
+          "pauses": 0
+        },
+        "observations": [
+          "Completed with no backs, help requests or pauses."
+        ]
+      }
+    },
+    "task_response:request_info": {
+      "topic": "<ns>/taskboard/responses",
+      "example": {
+        "message_type": "task_response",
+        "message_id": "agent-xr-glasses-01-35",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:04.725Z",
+        "task_id": "TASK-002",
+        "in_reply_to": null,
+        "target_capability": "train_operator",
+        "decision": "request_info",
+        "reason_code": "MISSING_INFO",
+        "reason": "Which training? Send parameters.procedure_id.",
+        "missing": [
+          "procedure_id"
+        ],
+        "allowed": {
+          "procedure_id": [
+            "g0-preuse",
+            "s1-xarm850",
+            "s2-conveyor",
+            "s3-laser-conveyor",
+            "s4-xarm6",
+            "s5-laser",
+            "s6-prusa"
+          ]
+        }
+      }
+    },
+    "execution_update:declined": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-41",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:06.311Z",
+        "task_id": "TASK-002",
+        "capability": "train_operator",
+        "event": "declined",
+        "state": "AVAILABLE",
+        "reason": "declined_by_operator"
+      }
+    },
+    "task_response:reject": {
+      "topic": "<ns>/taskboard/responses",
+      "example": {
+        "message_type": "task_response",
+        "message_id": "agent-xr-glasses-01-44",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:07.035Z",
+        "task_id": "TASK-003",
+        "in_reply_to": null,
+        "target_capability": "move_material",
+        "decision": "reject",
+        "reason_code": "UNSUPPORTED_CAPABILITY",
+        "reason": "The XR glasses cannot \"move_material\". They guide people; they do not move material or control machines. Supported: train_operator, assign_operator_task, provide_knowledge.",
+        "supported": [
+          "train_operator",
+          "assign_operator_task",
+          "provide_knowledge"
+        ]
+      }
+    },
+    "task_response:unavailable": {
+      "topic": "<ns>/taskboard/responses",
+      "example": {
+        "message_type": "task_response",
+        "message_id": "agent-xr-glasses-01-47",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:08.581Z",
+        "task_id": "TASK-004",
+        "in_reply_to": null,
+        "target_capability": "train_operator",
+        "decision": "unavailable",
+        "reason_code": "BUSY",
+        "reason": "Busy: a local training is in progress on the glasses."
+      }
+    },
+    "task_response:request_approval": {
+      "topic": "<ns>/taskboard/responses",
+      "example": {
+        "message_type": "task_response",
+        "message_id": "agent-xr-glasses-01-50",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:09.739Z",
+        "task_id": "TASK-005",
+        "in_reply_to": null,
+        "target_capability": "train_operator",
+        "decision": "request_approval",
+        "reason_code": "APPROVAL_REQUIRED",
+        "reason": "Training at machine station S1 is a training draft: a supervisor must approve and be present.",
+        "approval_id": "APR-task-005-50",
+        "approver_role": "supervisor"
+      }
+    },
+    "approval_request": {
+      "topic": "<ns>/approvals/requests",
+      "example": {
+        "message_type": "approval_request",
+        "message_id": "agent-xr-glasses-01-51",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:09.739Z",
+        "approval_id": "APR-task-005-50",
+        "task_id": "TASK-005",
+        "approver_role": "supervisor",
+        "reason": "Training at machine station S1 is a training draft: a supervisor must approve and be present.",
+        "summary": "Train Newcomer A on \"xArm 850 supervised cycle\" at S1",
+        "requested_by": "operations_agent",
+        "expires_at": "2026-12-10T12:07:09.739Z"
+      }
+    },
+    "approval_decision": {
+      "topic": "<ns>/approvals/decisions/agent-xr-glasses-01",
+      "example": {
+        "message_type": "approval_decision",
+        "approval_id": "APR-task-005-50",
+        "task_id": "TASK-005",
+        "decision": "approved",
+        "approver_role": "supervisor",
+        "decided_by": "Dr. Lab Supervisor",
+        "note": null,
+        "timestamp": "2026-12-10T12:02:10.540Z"
+      }
+    },
+    "execution_update:approved": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-53",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:10.542Z",
+        "task_id": "TASK-005",
+        "capability": "train_operator",
+        "event": "approved",
+        "state": "AWAITING_APPROVAL",
+        "approval": {
+          "approval_id": "APR-task-005-50",
+          "decision": "approved",
+          "decided_by": "Dr. Lab Supervisor",
+          "note": null,
+          "at": "2026-12-10T12:02:10.540Z"
+        }
+      }
+    },
+    "execution_update:help_requested": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-68",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:13.560Z",
+        "task_id": "TASK-006",
+        "capability": "assign_operator_task",
+        "event": "help_requested",
+        "state": "RUNNING",
+        "step": 2,
+        "detail": "Wearer asked for help. Supervisor needed."
+      }
+    },
+    "execution_update:paused": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-69",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:13.560Z",
+        "task_id": "TASK-006",
+        "capability": "assign_operator_task",
+        "event": "paused",
+        "state": "PAUSED",
+        "reason": "help",
+        "step": 2
+      }
+    },
+    "execution_update:interrupted": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-71",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:14.094Z",
+        "task_id": "TASK-006",
+        "capability": "assign_operator_task",
+        "event": "interrupted",
+        "state": "AVAILABLE",
+        "reason": "stopped by the wearer",
+        "at_step": 2,
+        "metrics": {
+          "totalMs": 1167,
+          "activeMs": 633,
+          "stepsConfirmed": 1,
+          "stepDurationsMs": [
+            315
+          ],
+          "backs": 0,
+          "helps": 1,
+          "pauses": 1,
+          "hazardsAcked": 0
+        }
+      }
+    },
+    "execution_update:resync": {
+      "topic": "<ns>/taskboard/updates",
+      "example": {
+        "message_type": "execution_update",
+        "message_id": "agent-xr-glasses-01-88",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:02:34.292Z",
+        "task_id": "TASK-007",
+        "capability": "train_operator",
+        "event": "resync",
+        "state": "UNAVAILABLE",
+        "phase": "offered",
+        "program_state": "PAUSED",
+        "step": 2,
+        "total_steps": 8,
+        "pause_reason": "mix_link_lost",
+        "detail": "Re-stated after reconnecting to MIX. The wearer decides when to resume."
+      }
+    },
+    "knowledge_request": {
+      "topic": "<ns>/knowledge/requests",
+      "example": {
+        "message_type": "knowledge_request",
+        "request_id": "KQ-011",
+        "agent_id": "agent-xr-glasses-01",
+        "topic": "safety",
+        "requested_by": "task_board",
+        "timestamp": "2026-12-10T12:03:51.654Z"
+      }
+    },
+    "knowledge_response": {
+      "topic": "<ns>/knowledge/responses",
+      "example": {
+        "message_type": "knowledge_response",
+        "message_id": "agent-xr-glasses-01-119",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-10T12:03:51.657Z",
+        "request_id": "KQ-011",
+        "topic": "safety",
+        "requested_by": "task_board",
+        "results": [
+          {
+            "ko_id": "KO-XR-04",
+            "title": "Safety checklist and governance rules",
+            "type": "safety_checklist",
+            "version": "2.0",
+            "updated": "2026-12-10",
+            "url": "http://localhost:8765/knowledge/safety.json",
+            "summary": "Pre-use checklist plus what the agent does automatically, what needs a human, what it must never do, and what forces a safe state."
+          }
+        ]
+      }
+    },
+    "location": {
+      "topic": "<ns>/agents/agent-xr-glasses-01/location",
+      "example": {
+        "message_type": "location",
+        "message_id": "agent-xr-glasses-01-12",
+        "agent_id": "agent-xr-glasses-01",
+        "timestamp": "2026-12-14T20:20:41.512Z",
+        "station": "S1",
+        "procedure_id": "s1-xarm850",
+        "source": "qr",
+        "at": "2026-12-14T20:20:41.512Z"
+      }
+    }
+  }
+}

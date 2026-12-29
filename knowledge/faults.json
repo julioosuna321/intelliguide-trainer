@@ -1,0 +1,98 @@
+{
+  "schema": "intellimake.knowledge-object/1.0",
+  "ko_id": "KO-XR-07",
+  "title": "Common faults and recovery",
+  "version": "1.0",
+  "updated": "2026-12-10",
+  "first_every_time": [
+    "Eyes off the display",
+    "Step back from the machine",
+    "Tell the supervisor"
+  ],
+  "faults": [
+    {
+      "condition": "Overheating",
+      "detected_by": "Glasses feel hot; overheating alert",
+      "immediate_response": "Take them off; stop charging",
+      "likely_cause": "Long recording, warm room, damaged battery",
+      "recovery": "Let them cool. If damaged, tag out and report"
+    },
+    {
+      "condition": "Loss of connection (glasses to phone)",
+      "detected_by": "App shows disconnected; display stops updating",
+      "immediate_response": "Eyes off the display; stand still",
+      "likely_cause": "Phone too far, interference, app closed",
+      "recovery": "Move the phone closer, reopen the app, reconnect, redo the function check"
+    },
+    {
+      "condition": "Gestures missed or false triggers",
+      "detected_by": "Display ignores or misreads gestures",
+      "immediate_response": "Stop interacting; hands away from the machine",
+      "likely_cause": "Band loose, wrong size or position",
+      "recovery": "Refit (line facing you, snug), re-pair, recharge; redo the gesture drill"
+    },
+    {
+      "condition": "Distraction near motion",
+      "detected_by": "You notice you're reading while the machine moves",
+      "immediate_response": "Eyes off the display; back to the observation point",
+      "likely_cause": "Standing too close; too much on screen",
+      "recovery": "Check the display only when the machine is idle"
+    },
+    {
+      "condition": "Low battery",
+      "detected_by": "Case light blinking orange (<20%); agent reports UNAVAILABLE (battery low)",
+      "immediate_response": "Stop recording; end the session",
+      "likely_cause": "Not fully charged; long session",
+      "recovery": "Charge; restart from Prepare"
+    },
+    {
+      "condition": "Display interrupted",
+      "detected_by": "A call or notification covers the display",
+      "immediate_response": "Dismiss it; stand still",
+      "likely_cause": "Do Not Disturb off",
+      "recovery": "Turn on Do Not Disturb; restart the capture"
+    },
+    {
+      "condition": "MIX link lost during a task",
+      "detected_by": "Glasses show 'MIX link lost'; Task Board shows the agent OFFLINE",
+      "immediate_response": "Stop and stay where you are; the task is already paused",
+      "likely_cause": "Phone lost internet; broker unreachable",
+      "recovery": "Restore the connection; the agent checks in again and re-states the task; resume only when the supervisor says it is safe"
+    },
+    {
+      "condition": "MIX authorization ended",
+      "detected_by": "Glasses show 'MIX authorization ended'; agent UNAVAILABLE then OFFLINE",
+      "immediate_response": "Stop; the task is paused",
+      "likely_cause": "MIX revoked or stopped renewing the lease",
+      "recovery": "Supervisor checks MIX; the agent re-checks in after 30 s; resume by the wearer only"
+    },
+    {
+      "condition": "Task rejected or unavailable",
+      "detected_by": "Task Board shows reject / unavailable with a reason code",
+      "immediate_response": "None needed: nothing was shown on the glasses",
+      "likely_cause": "Wrong capability, missing info, busy, unapproved program, safety request",
+      "recovery": "Fix the request using the reason (e.g. send procedure_id, pick a supported capability) and post again"
+    },
+    {
+      "condition": "Approval not given",
+      "detected_by": "Task stays AWAITING_APPROVAL, then rejected APPROVAL_TIMEOUT after 5 min",
+      "immediate_response": "None: nothing was shown on the glasses",
+      "likely_cause": "Supervisor not at the Task Board",
+      "recovery": "Supervisor approves with their name, or the task is re-posted"
+    },
+    {
+      "condition": "Program fault",
+      "detected_by": "Glasses show 'Can't continue' with a code; agent FAULTED",
+      "immediate_response": "Tell the supervisor",
+      "likely_cause": "Procedure file invalid or failed to load",
+      "recovery": "Fix and re-approve the file; reload the app"
+    },
+    {
+      "condition": "App will not open",
+      "detected_by": "Glasses show their own 'no internet connection' message",
+      "immediate_response": "None: nothing can start",
+      "likely_cause": "Phone offline (Airplane Mode, no signal)",
+      "recovery": "Restore the phone's internet; reopen the app from Web Apps"
+    }
+  ]
+}
